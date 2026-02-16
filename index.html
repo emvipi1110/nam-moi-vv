@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhà của Phong - Chúc Mừng Năm Mới</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Nunito:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- LOADER -->
+    <div id="loading-screen">
+        <div class="loader-icon">🧧</div>
+        <p class="loading-text">LOADING...</p>
+    </div>
+
+    <!-- MÀN HÌNH INTRO -->
+    <section id="intro-screen" class="screen active">
+        <div class="intro-content">
+            <h1 class="intro-title">Chào mừng đến với<br><span class="highlight">Nhà của Phong</span></h1>
+            <p class="subtitle">Bạn là...</p>
+            <div class="choice-buttons">
+                <button class="btn btn-family" onclick="app.setMode('family')">Gia Đình</button>
+                <button class="btn btn-friends" onclick="app.setMode('friends')">Bạn Bè</button>
+                <button class="btn btn-junior" onclick="app.setMode('junior')">Mấy Đứa Đệ 😎</button>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- ... existing friends and junior code ... -->
+
+    <!-- CHẾ ĐỘ TRẺ EM (LUCKY WHEEL) -->
+
+
+    <!-- CHẾ ĐỘ GIA ĐÌNH -->
+    <section id="family-screen" class="screen hidden">
+        <div class="bg-pattern element-bg"></div>
+        <div class="container family-container">
+            <button class="back-btn" onclick="app.goBack()">&larr; Quay lại</button>
+
+            <header class="family-header">
+                <h2>Cung Chúc Tân Xuân</h2>
+                <div class="ornament-line"></div>
+            </header>
+
+            <div class="wishes-list" id="family-wishes">
+                <!-- Nội dung lời chúc sẽ được render từ JS -->
+            </div>
+
+            <div class="lucky-money-section">
+                <button class="btn-red-gold" onclick="app.toggleQRModal(true)">
+                    <span class="icon">🧧</span> Lì xì cho Phong
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHẾ ĐỘ BẠN BÈ -->
+    <section id="friends-screen" class="screen hidden">
+        <div class="container friends-container">
+            <button class="back-btn dark" onclick="app.goBack()">&larr; Start</button>
+
+            <header class="friends-header">
+                <h2>Happy New Year!</h2>
+                <p>Chạm vào bao lì xì để nhận lời chúc nhé ✨</p>
+            </header>
+
+            <div class="interactive-area">
+                <div class="envelope-wrapper" onclick="app.openFriendWish()">
+                    <div class="envelope closed" id="envelope">
+                        <div class="front"></div>
+                        <div class="card">
+                            <div class="text">Click me!</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hearts-container" id="hearts-container"></div>
+            </div>
+
+            <!-- Nơi hiển thị danh sách lời chúc -->
+            <div class="friends-wishes-list" id="friends-list"></div>
+
+            <p class="hint-text" id="friend-hint">Click bao lì xì để xem lời chúc</p>
+        </div>
+    </section>
+
+    <!-- CHẾ ĐỘ JUNIOR (MẤY ĐỨA ĐỆ) -->
+    <section id="junior-screen" class="screen hidden">
+        <div class="matrix-bg"></div>
+        <div class="container junior-container">
+            <button class="back-btn neon" onclick="app.goBack()">&lt; EXIT /&gt;</button>
+
+            <header class="junior-header">
+                <h2 class="glitch" data-text="ĐẠI_CA_PHONG">ĐẠI_CA_PHONG</h2>
+                <p class="matrix-text">SYSTEM: WAITING FOR USER INPUT...</p>
+            </header>
+
+            <div class="junior-interactive-area">
+                <div class="neon-envelope" onclick="app.handleJuniorClick()">
+                    <span class="neon-text">LÌ_XÌ.exe</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Thử Thách (Moved outside) -->
+    <div id="quest-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content quest-theme">
+            <h3 class="neon-red">⚠️ WARNING ⚠️</h3>
+            <p id="quest-content" class="quest-text">...</p>
+            <button class="btn-neon-green" onclick="app.finishQuest()">[ DONE ]</button>
+        </div>
+    </div>
+
+    <!-- Modal Kết Quả (Moved outside) -->
+    <div id="reward-modal" class="modal hidden">
+        <div class="modal-overlay" onclick="app.closeReward()"></div>
+        <div class="modal-content reward-theme">
+            <h3 class="neon-blue">SYSTEM MESSAGE</h3>
+            <p id="reward-content" class="reward-text">...</p>
+            <button class="btn-neon-purple" onclick="app.closeReward()">[ RECEIVED ]</button>
+        </div>
+    </div>
+
+    <!-- MODAL QR CODE -->
+    <div id="qr-modal" class="modal hidden">
+        <div class="modal-overlay" onclick="app.toggleQRModal(false)"></div>
+        <div class="modal-content qr-theme">
+            <button class="close-modal" onclick="app.toggleQRModal(false)">&times;</button>
+
+            <div class="qr-header">
+                <h3>Lì Xì May Mắn 🧧</h3>
+                <p>Quét mã để gửi "tấm lòng" cho Phong nhé!</p>
+            </div>
+
+            <div class="qr-frame">
+                <!-- 
+                    CÁCH 1: Dùng ảnh có sẵn
+                    Thay file assets/qr-code.png bằng ảnh QR của bạn 
+                -->
+                <img src="qr-code.png" alt="QR Ngân Hàng" class="qr-image"
+                    onerror="this.src='https://via.placeholder.com/300x300?text=QR+Code+Here'">
+
+                <!-- 
+                    CÁCH 2: Dùng VietQR (Bỏ comment dòng dưới và điền thông tin)
+                    src="https://img.vietqr.io/image/BANK_ID-ACCOUNT_NO-compact.png"
+                    Ví dụ: src="https://img.vietqr.io/image/MB-0987654321-compact.png"
+                -->
+            </div>
+
+            <div class="bank-info">
+                <p class="account-name">MOOC VAN PHONG</p>
+                <p class="account-number">1907 4520 9410 15</p>
+                <p class="bank-name">Techcombank</p>
+            </div>
+
+            <div class="qr-footer">
+                <p>Cảm ơn tấm lòng của mọi người ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO BACKGROUND MUSIC -->
+    <audio id="bg-music-family" loop>
+        <source src="music_family.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="bg-music-friends" loop>
+        <source src="music_friends.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="bg-music-junior" loop>
+        <source src="music_junior.mp3" type="audio/mpeg">
+    </audio>
+
+</body>
+
+</html>

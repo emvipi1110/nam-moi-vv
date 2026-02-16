@@ -1,0 +1,1098 @@
+:root {
+    /* Colors */
+    --primary-red: #D32F2F;
+    --primary-red-dark: #B71C1C;
+    --gold: #FFD700;
+    --gold-dark: #C5A000;
+    --cream: #FFFDD0;
+    --pastel-yellow: #FEF9E7;
+    --pastel-pink: #FFD1DC;
+    --text-dark: #333;
+    --text-light: #fff;
+    --card-bg: rgba(255, 255, 255, 0.9);
+
+    /* Junior Mode Colors */
+    --neon-green: #0f0;
+    --neon-purple: #bc13fe;
+    --dark-bg: #050505;
+    --matrix-color: #008f11;
+
+    /* Fonts */
+    --font-base: 'Montserrat',
+        sans-serif;
+    --font-family-mode: 'Playfair Display',
+        serif;
+    --font-friends-mode: 'Quicksand',
+        sans-serif;
+    --font-script: 'Dancing Script',
+        cursive;
+    --font-code: 'Courier New',
+        monospace;
+
+    /* Transitions */
+    --transition-speed: 0.5s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-base);
+    overflow-x: hidden;
+    height: 100vh;
+    background: #000;
+    /* Fallback */
+}
+
+/* Common Components */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-speed) ease, visibility var(--transition-speed) ease;
+    overflow-y: auto;
+    /* Allow scroll if content is long */
+    overflow-x: hidden;
+    /* Prevent horizontal scroll from falling items */
+}
+
+/* Falling Animation */
+.falling-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.falling-item {
+    position: absolute;
+    top: -50px;
+    animation: fall linear forwards;
+}
+
+.flower {
+    font-size: 20px;
+    opacity: 0.8;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.1));
+}
+
+.lixi {
+    font-size: 30px;
+    opacity: 1;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+    z-index: 50;
+}
+
+.confetti {
+    width: 10px;
+    height: 10px;
+    background-color: #f00;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-50px) rotate(0deg) translateX(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(360deg) translateX(50px);
+        opacity: 0;
+    }
+}
+
+/* FIREWORKS */
+.firework-particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 0 10px currentColor;
+    /* Glow effect based on bg color */
+}
+
+/* Typewriter Cursor */
+.typewriter-cursor::after {
+    content: '|';
+    animation: blink 1s step-start infinite;
+    color: var(--primary-red);
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+}
+
+.hidden {
+    display: none !important;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* JUNIOR MODE STYLES */
+
+.btn-junior {
+    background: #000;
+    color: var(--neon-green);
+    border: 2px solid var(--neon-green);
+    font-family: var(--font-code);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 0 10px var(--neon-green);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-junior:hover {
+    background: var(--neon-green);
+    color: #000;
+    box-shadow: 0 0 20px var(--neon-green), 0 0 40px var(--neon-green);
+}
+
+#junior-screen {
+    background: var(--dark-bg);
+    color: var(--neon-green);
+    font-family: var(--font-code);
+}
+
+.junior-container {
+    padding: 2rem;
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+    z-index: 2;
+}
+
+.back-btn.neon {
+    background: #000;
+    color: var(--neon-green);
+    border: 1px solid var(--neon-green);
+    font-family: var(--font-code);
+}
+
+.glitch {
+    font-size: 3rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    position: relative;
+    text-shadow: 2px 2px var(--neon-purple);
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--dark-bg);
+}
+
+.glitch::before {
+    left: 2px;
+    text-shadow: -1px 0 red;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -2px;
+    text-shadow: -1px 0 blue;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% {
+        clip: rect(10px, 9999px, 30px, 0);
+    }
+
+    20% {
+        clip: rect(80px, 9999px, 10px, 0);
+    }
+
+    40% {
+        clip: rect(40px, 9999px, 50px, 0);
+    }
+
+    60% {
+        clip: rect(10px, 9999px, 60px, 0);
+    }
+
+    80% {
+        clip: rect(90px, 9999px, 20px, 0);
+    }
+
+    100% {
+        clip: rect(5px, 9999px, 80px, 0);
+    }
+}
+
+@keyframes glitch-anim-2 {
+    0% {
+        clip: rect(60px, 9999px, 10px, 0);
+    }
+
+    20% {
+        clip: rect(20px, 9999px, 80px, 0);
+    }
+
+    40% {
+        clip: rect(90px, 9999px, 10px, 0);
+    }
+
+    60% {
+        clip: rect(10px, 9999px, 60px, 0);
+    }
+
+    80% {
+        clip: rect(50px, 9999px, 40px, 0);
+    }
+
+    100% {
+        clip: rect(30px, 9999px, 90px, 0);
+    }
+}
+
+.neon-envelope {
+    width: 200px;
+    height: 120px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--neon-purple);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 15px var(--neon-purple), inset 0 0 15px var(--neon-purple);
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin: 50px auto;
+}
+
+.neon-envelope:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px var(--neon-purple), inset 0 0 25px var(--neon-purple);
+}
+
+.neon-text {
+    font-size: 1.5rem;
+    color: var(--neon-purple);
+    text-shadow: 0 0 5px var(--neon-purple);
+    font-weight: bold;
+}
+
+/* Quest Modal */
+.modal-content.quest-theme {
+    background: #111;
+    border: 2px solid var(--primary-red);
+    color: #fff;
+    font-family: var(--font-code);
+    max-width: 500px;
+    /* Wider for list */
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+    padding: 30px;
+    z-index: 1001;
+    /* Ensure on top */
+}
+
+.modal-content.reward-theme {
+    background: #111;
+    border: 2px solid var(--neon-green);
+    color: var(--neon-green);
+    font-family: var(--font-code);
+    max-width: 500px;
+    /* Wider for list */
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+    padding: 30px;
+    z-index: 1001;
+    /* Ensure on top */
+}
+
+.modal-list {
+    text-align: left;
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+}
+
+.modal-list li {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.quest-text,
+.reward-text {
+    /* Styles for legacy single text, might not be used if innerHTML overwrites, but good to keep */
+    font-size: 1.1rem;
+    margin: 20px 0;
+    line-height: 1.5;
+}
+
+.quest-text {
+    font-size: 1.2rem;
+    margin: 20px 0;
+    line-height: 1.5;
+    color: #fff;
+    font-weight: bold;
+}
+
+.reward-text {
+    font-size: 1.1rem;
+    margin: 20px 0;
+    line-height: 1.5;
+    color: var(--neon-green);
+    min-height: 50px;
+}
+
+.neon-red {
+    color: #ff3333;
+    text-shadow: 0 0 10px #ff3333;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.neon-blue {
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.btn-neon-green {
+    background: transparent;
+    border: 1px solid var(--neon-green);
+    color: var(--neon-green);
+    padding: 10px 20px;
+    margin-top: 20px;
+    font-family: var(--font-code);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-neon-green:hover {
+    background: var(--neon-green);
+    color: #000;
+}
+
+.btn-neon-purple {
+    background: transparent;
+    border: 1px solid var(--neon-purple);
+    color: var(--neon-purple);
+    padding: 10px 20px;
+    margin-top: 20px;
+    font-family: var(--font-code);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-neon-purple:hover {
+    background: var(--neon-purple);
+    color: #fff;
+}
+
+/* INTRO SCREEN */
+#intro-screen {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: var(--text-light);
+    text-align: center;
+}
+
+.intro-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+.highlight {
+    color: var(--gold);
+    font-family: var(--font-script);
+    font-size: 3.5rem;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.8;
+}
+
+.choice-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.btn {
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.btn-family {
+    background: var(--primary-red);
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    font-family: var(--font-family-mode);
+}
+
+.btn-friends {
+    background: var(--pastel-yellow);
+    color: var(--text-dark);
+    font-family: var(--font-friends-mode);
+}
+
+/* FAMILY MODE */
+#family-screen {
+    background-color: var(--primary-red);
+    background-image: radial-gradient(circle, #e53935 10%, transparent 10%), radial-gradient(circle, #e53935 10%, transparent 10%);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    color: var(--gold);
+    font-family: var(--font-family-mode);
+}
+
+.family-container {
+    padding: 2rem;
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    margin-top: 60px;
+    /* Space for back button */
+}
+
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 20px;
+    z-index: 20;
+}
+
+.back-btn.dark {
+    background: rgba(0, 0, 0, 0.1);
+    color: var(--text-dark);
+}
+
+.family-header h2 {
+    font-size: 3rem;
+    font-family: var(--font-script);
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.ornament-line {
+    height: 2px;
+    background: var(--gold);
+    width: 100px;
+    margin: 10px auto 30px;
+    position: relative;
+}
+
+.ornament-line::after {
+    content: '★';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary-red);
+    padding: 0 10px;
+}
+
+.wishes-list {
+    margin-bottom: 2rem;
+}
+
+.wish-item {
+    background: rgba(183, 28, 28, 0.8);
+    border: 1px solid var(--gold);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+.btn-red-gold {
+    background: linear-gradient(45deg, #FFD700, #FDB931);
+    color: #B71C1C;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* FRIENDS MODE */
+#friends-screen {
+    background: var(--pastel-yellow);
+    color: var(--text-dark);
+    font-family: var(--font-friends-mode);
+}
+
+.friends-container {
+    padding: 2rem;
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+.friends-header h2 {
+    font-size: 2.5rem;
+    color: #FF6F61;
+    margin-bottom: 0.5rem;
+}
+
+.hint-text {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-top: 1rem;
+}
+
+/* Interactive Envelope */
+.interactive-area {
+    position: relative;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 2rem 0;
+}
+
+.envelope-wrapper {
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.envelope {
+    position: relative;
+    width: 200px;
+    height: 140px;
+    background: #FF6F61;
+    border-radius: 0 0 10px 10px;
+    transition: transform 0.5s;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+/* The card inside */
+.card {
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    width: 180px;
+    height: 120px;
+    /* Hidden state */
+    background: #fff;
+    /* Premium paper texture effect */
+    background-image: linear-gradient(to bottom, #fdfbfb 0%, #ebedee 100%);
+    border: 2px solid #d4af37;
+    /* Gold border */
+    border-radius: 5px;
+    transition: bottom 1.5s ease-out, height 1.5s ease-out, z-index 0s 0.5s;
+    /* Slower transition */
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.envelope.open .card {
+    bottom: 100px;
+    /* Slide up higher */
+    height: 220px;
+    /* Expand more */
+    z-index: 5;
+    transition: bottom 1.5s ease-out, height 1.5s ease-out;
+}
+
+
+/* Envelope Flap visual trick (simplified CSS only method) */
+.envelope::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-bottom: 70px solid #FF8A80;
+    /* lighter red */
+    transform-origin: top;
+    transition: transform 0.5s;
+    z-index: 3;
+}
+
+.envelope::after {
+    /* The actual flap that opens */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-top: 70px solid #FF6F61;
+    transform-origin: top;
+    transition: transform 0.5s;
+    z-index: 4;
+}
+
+.envelope.open::after {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.card .text {
+    font-size: 1.1rem;
+    color: #444;
+}
+
+/* Hearts Animation */
+.heart {
+    position: absolute;
+    color: #ff4081;
+    animation: floatUp 2s linear forwards;
+    opacity: 0;
+    font-size: 20px;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* HEART RAIN */
+.falling-heart {
+    position: absolute;
+    top: -50px;
+    font-size: 20px;
+    animation: fallHeart linear forwards;
+    z-index: 1005;
+    /* Above modal if needed */
+}
+
+@keyframes fallHeart {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Friend Wishes List */
+.friends-wishes-list {
+    margin-top: 20px;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 1s ease-out;
+    opacity: 0;
+}
+
+.friends-wishes-list.show {
+    max-height: 1000px;
+    /* Approximate max height */
+    opacity: 1;
+    transition: max-height 1s ease-out, opacity 0.5s ease-in;
+}
+
+.friend-wish-card {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    font-size: 1.1rem;
+    color: #555;
+    transform: translateY(20px);
+    opacity: 0;
+    animation: slideUpFade 0.5s forwards;
+    border-left: 5px solid #FF6F61;
+}
+
+.friend-wish-card:nth-child(even) {
+    border-left: 5px solid #FFD700;
+}
+
+@keyframes slideUpFade {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+
+/* MODAL - QR Theme */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media screen and (max-width: 768px) {
+
+    /* Intro Screen */
+    .intro-title {
+        font-size: 1.8rem;
+    }
+
+    .highlight {
+        font-size: 2.5rem;
+    }
+
+    .choice-buttons {
+        flex-direction: column;
+        gap: 15px;
+        width: 80%;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+
+    /* Screens Container */
+    .family-container,
+    .friends-container,
+    .junior-container {
+        padding: 1rem;
+        margin-top: 50px;
+        /* More space for back button */
+    }
+
+    /* Family Mode */
+    .family-header h2 {
+        font-size: 2rem;
+    }
+
+    .btn-red-gold {
+        padding: 12px 30px;
+        font-size: 1.1rem;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .wish-item {
+        font-size: 1rem;
+        padding: 12px;
+    }
+
+    /* Friends Mode */
+    .friends-header h2 {
+        font-size: 2rem;
+    }
+
+    .interactive-area {
+        height: 250px;
+    }
+
+    .envelope {
+        width: 160px;
+        height: 110px;
+    }
+
+    .card {
+        width: 140px;
+        height: 100px;
+        left: 10px;
+    }
+
+    .envelope.open .card {
+        bottom: 60px;
+        height: 160px;
+    }
+
+    .envelope::before {
+        border-left-width: 80px;
+        border-right-width: 80px;
+        border-bottom-width: 60px;
+    }
+
+    .envelope::after {
+        border-left-width: 80px;
+        border-right-width: 80px;
+        border-top-width: 60px;
+    }
+
+    /* Junior Mode */
+    .glitch {
+        font-size: 1.8rem;
+    }
+
+    .neon-envelope {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    /* Modals */
+    .modal-content.quest-theme,
+    .modal-content.reward-theme,
+    .modal-content.qr-theme {
+        width: 90%;
+        max-height: 85vh;
+        padding: 20px;
+    }
+
+    .qr-image {
+        max-width: 200px;
+    }
+}
+
+/* LOADING SCREEN */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s;
+}
+
+.loader-icon {
+    font-size: 3rem;
+    animation: spin 1s linear infinite;
+}
+
+.loading-text {
+    color: #fff;
+    margin-top: 20px;
+    font-family: var(--font-code);
+    letter-spacing: 2px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content.qr-theme {
+    background: #fff;
+    padding: 0;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    z-index: 101;
+    max-width: 90%;
+    width: 360px;
+    animation: zoomIn 0.3s ease;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.qr-header {
+    background: var(--primary-red);
+    color: var(--gold);
+    padding: 20px;
+}
+
+.qr-header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-family: var(--font-base);
+}
+
+.qr-header p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-top: 5px;
+}
+
+.qr-frame {
+    padding: 20px;
+    background: #fff;
+    border: 2px dashed #ddd;
+    /* Placeholder border */
+    margin: 20px;
+    border-radius: 10px;
+}
+
+.qr-image {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 1/1;
+    object-fit: contain;
+}
+
+.bank-info {
+    padding: 0 20px 10px;
+    color: #333;
+}
+
+.account-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    color: var(--primary-red);
+}
+
+.account-number {
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 5px 0;
+    color: #000;
+}
+
+.bank-name {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.qr-footer {
+    background: #f5f5f5;
+    padding: 15px;
+    font-size: 0.9rem;
+    color: #555;
+    font-style: italic;
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.5rem;
+    background: rgba(0, 0, 0, 0.2);
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    transition: background 0.2s;
+}
+
+.close-modal:hover {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.qr-placeholder {
+    /* Legacy support or remove */
+    display: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .intro-title {
+        font-size: 2rem;
+    }
+
+    .highlight {
+        font-size: 2.8rem;
+    }
+
+    .btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+}
